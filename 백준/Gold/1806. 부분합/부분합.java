@@ -5,11 +5,11 @@ public class Main {
 
 	public static void main(String[] args) throws IOException {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		
 		StringTokenizer st = new StringTokenizer(br.readLine());
+		
 		int N = Integer.parseInt(st.nextToken());
 		int S = Integer.parseInt(st.nextToken());
-		
+
 		int[] arr = new int[N];
 		
 		st = new StringTokenizer(br.readLine());
@@ -17,34 +17,33 @@ public class Main {
 			arr[i] = Integer.parseInt(st.nextToken());
 		}
 		
-		int l = 0;
-		int r = 0;
-		int sum = 0;
-		int minL = Integer.MAX_VALUE;
-		
-		while (r <= N) {
-			if (sum >= S) {
-				int sub = r - l;
-				if (sub < minL) {
-					minL = sub;
-				}
-				
-				sum -= arr[l];
-				l++;				
+		int left = 0;
+		int right = 0;
+		int cnt = Integer.MAX_VALUE;
 
-			} else if (sum < S) {
-				if (r == N) {
+		int curSum = arr[0];		
+		while (left <= right && right < N) {
+			if (curSum >= S) {
+				int newCnt = right - left + 1;
+				cnt = Math.min(cnt, newCnt);
+                curSum -= arr[left];
+				left++;
+				
+			} else if (curSum < S) {
+				right++;
+				
+				if (right >= N) {
 					break;
 				}
-				sum += arr[r];
-				r++;
+				
+				curSum += arr[right];
 			}
 		}
 		
-		if (minL == Integer.MAX_VALUE) {
+		if (cnt == Integer.MAX_VALUE) {
 			System.out.println(0);
 		} else {
-			System.out.println(minL);			
+			System.out.println(cnt);
 		}
 	}
 }
