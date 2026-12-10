@@ -8,43 +8,49 @@ public class Main {
 		StringTokenizer st = new StringTokenizer(br.readLine());
 		
 		int N = Integer.parseInt(st.nextToken());
-		st = new StringTokenizer(br.readLine());
-		
 		int[] arr = new int[N];
 		
-		int total = 0;
-		for (int i=0; i<N; i++) {
-			int budget = Integer.parseInt(st.nextToken());
-			total += budget;
-			arr[i] = budget;
-		}
+		st = new StringTokenizer(br.readLine());
 		
-		Arrays.sort(arr);
+		int budgetSum = 0;
+		int maxNum = 0;
+		for (int i=0; i<N; i++) {
+			arr[i] = Integer.parseInt(st.nextToken());
+			budgetSum += arr[i];
+			maxNum = Math.max(maxNum, arr[i]);
+		}
 		
 		st = new StringTokenizer(br.readLine());
 		int totalBudget = Integer.parseInt(st.nextToken());
 		
-		if (total <= totalBudget) {
-			System.out.println(arr[N-1]);
+		if (budgetSum <= totalBudget) {
+			System.out.println(maxNum);
 		} else {
-			
-			int share = totalBudget / N;
-			
-			for (int i=0; i<N; i++) {
-				if (arr[i] <= share) {
-					totalBudget -= arr[i];
-				} else {
-					share = totalBudget / (N-i);
-					
-					if (share < arr[i]) {
-						break;
+			int low = 0;
+			int high = maxNum;
+
+			int answer = 0;
+			while (low <= high) {
+				int mid = (low + high) / 2;
+				int sum = 0;
+				
+				for (int i=0; i<N; i++) {
+					if (arr[i] >= mid) {
+						sum += Math.min(arr[i], mid);
 					} else {
-						totalBudget -= arr[i];
+						sum += arr[i];
 					}
+				}
+				
+				if (sum > totalBudget) {
+					high = mid - 1;
+				} else {
+					answer = mid;
+					low = mid + 1;
 				}
 			}
 			
-			System.out.println(share);
+			System.out.println(answer);
 		}
 	}
 }
